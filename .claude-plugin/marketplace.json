@@ -1,6 +1,6 @@
 {
   "name": "winkle",
-  "description": "Private marketplace for winkle, installed from the local path.",
+  "description": "Marketplace for winkle, installed from a local checkout.",
   "owner": {
     "name": "Eugene M"
   },

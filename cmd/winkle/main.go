@@ -10,7 +10,7 @@
 // session argument stands in for it, and the cwd is the working directory.
 //
 // news and reset always exit 0, because a failing hook must never block a prompt.
-// Glossary: README.md.
+// Glossary: docs/glossary.md.
 package main
 
 import (

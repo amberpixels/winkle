@@ -1,5 +1,5 @@
 // Package app runs winkle's two commands over the Git part, the Time part and the Session files.
-// Glossary: README.md.
+// Glossary: docs/glossary.md.
 package app
 
 import (
