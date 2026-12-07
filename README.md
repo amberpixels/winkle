@@ -25,9 +25,19 @@ Like Rip Van Winkle, Claude wakes up and learns what changed while it was out.
 ## Install
 
 ```sh
+go install github.com/amberpixels/winkle/cmd/winkle@latest   # the binary the plugin runs
+claude plugin marketplace add amberpixels/winkle
+claude plugin install winkle@winkle
+```
+
+To update, rerun `go install` and `claude plugin marketplace update winkle`.
+
+### From source
+
+```sh
 git clone https://github.com/amberpixels/winkle && cd winkle
 just install                              # builds the binary the plugin runs, and `winkle` in $GOBIN
-claude plugin marketplace add "$PWD"
+claude plugin marketplace add "$PWD"      # registers this clone as the marketplace: keep it in place
 claude plugin install winkle@winkle
 ```
 

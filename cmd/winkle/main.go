@@ -16,6 +16,8 @@ package main
 import (
 	"fmt"
 	"os"
+	"runtime/debug"
+	"strings"
 	"time"
 
 	"github.com/amberpixels/winkle/internal/app"
@@ -23,7 +25,19 @@ import (
 	"github.com/amberpixels/winkle/internal/hookio"
 )
 
-var version = "dev"
+// version is stamped by just install. A plain go install leaves it empty, and the module version
+// Go records takes its place.
+var version = ""
+
+func versionString() string {
+	if version != "" {
+		return version
+	}
+	if bi, ok := debug.ReadBuildInfo(); ok && bi.Main.Version != "" && bi.Main.Version != "(devel)" {
+		return strings.TrimPrefix(bi.Main.Version, "v")
+	}
+	return "dev"
+}
 
 func main() {
 	code := 0
@@ -48,7 +62,7 @@ func run(args []string) int {
 	var reset bool
 	switch args[0] {
 	case "version", "--version":
-		fmt.Println(version)
+		fmt.Println(versionString())
 		return 0
 	case "config":
 		return configCmd(args[1:])

@@ -27,7 +27,7 @@ winkle's code, comments, commits and docs use these Terms as written, capitalize
 | Gap | 30 minutes or more since the previous Look. The Time part names the Blocks the Gap spanned. |
 | Departure | The start of a Block's Away window, announced once within the Lead (45 minutes) before it, even when the Lead begins the day before. Departures due together print in one clause. |
 | Vacation | A date range in which the Period is `vacation` and no Departure is announced. |
-| Launcher | `bin/winkle`, which runs the binary that `just install` builds, or the one `WINKLE_BIN` names. Anything but an executable file makes it exit 0 silently. |
+| Launcher | `bin/winkle`, which runs the first binary it finds: the one `WINKLE_BIN` names, the one `just install` builds, or the one `go install` put in GOBIN. Finding none makes it exit 0 silently. |
 
 A Session starts with a Reset, and its first Look prints a Full update.
 Each later Look prints an Update, or nothing.
