@@ -1,7 +1,7 @@
 {
   "$schema": "https://www.schemastore.org/claude-code-plugin-manifest.json",
   "name": "winkle",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Tells Claude what changed between turns: git deltas, the time of day and its usual-week period, long gaps and upcoming usual departures. Prints only on change.",
   "author": {
     "name": "Eugene M"
