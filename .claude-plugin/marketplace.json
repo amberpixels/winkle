@@ -1,0 +1,14 @@
+{
+  "name": "winkle",
+  "description": "Private marketplace for winkle, installed from the local path.",
+  "owner": {
+    "name": "Eugene M"
+  },
+  "plugins": [
+    {
+      "name": "winkle",
+      "source": ".",
+      "description": "Tells Claude what changed between turns: git deltas, the time of day and its usual-week period, long gaps and upcoming usual departures. Prints only on change."
+    }
+  ]
+}

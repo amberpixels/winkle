@@ -1,0 +1,8 @@
+#!/bin/sh
+# Runs the winkle binary that `just install` builds, or the one WINKLE_BIN names. The binary lives
+# outside the plugin, so a copy of the plugin in Claude Code's cache still reaches the latest build.
+# Anything but an executable file prints nothing and exits 0, because a hook that errors on every
+# prompt is worse than a silent one.
+bin="${WINKLE_BIN:-$HOME/.claude/winkle/bin/winkle}"
+[ -f "$bin" ] && [ -x "$bin" ] || exit 0
+exec "$bin" "$@"

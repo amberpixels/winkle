@@ -1,0 +1,13 @@
+# winkle config: which parts of the Update are on. These are the defaults; a key left out keeps its default.
+# Copy to ~/.config/winkle/config.yaml (or $XDG_CONFIG_HOME/winkle/) to change them.
+
+# The Git part: new commits, a moved HEAD, branch switches and the working tree.
+git: true
+
+# The Time part: the date, time and zone on the first Look, and Gaps of 30 minutes or more.
+time: true
+
+# Read schedule.yaml into the Time part: Periods (work hours, evening, weekend, late night),
+# Day tags, Departures, the Blocks a Gap spanned, Vacations, and the Schedule's timezone.
+# Off by default, because the Schedule describes your week. Needs time: true.
+schedule: false

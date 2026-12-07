@@ -1,0 +1,24 @@
+# winkle schedule: your usual week, not fixed rules.
+# Copy to ~/.config/winkle/schedule.yaml and edit. Keep the real file out of any repo.
+#
+# timezone   IANA name; the system zone when left out
+# work       usual work days ("Mon-Fri" or "Mon Wed Fri") and hours ("HH:MM-HH:MM")
+# blocks     usual activities:
+#              away: "HH:MM-HH:MM"   when you are usually away; the Period reads "usual <name>",
+#                                    and its start is announced as a Departure 45 minutes before
+#              when: morning | afternoon | evening   a rough Time of day, used to explain a Gap
+#              when: unset           only tags the day ("<name> day")
+# vacations  inclusive date ranges; the Period reads "vacation"
+#
+# A calendar sync may write schedule.today.yaml in the same format beside this file.
+# winkle prefers it when it was written today.
+
+timezone: Europe/Berlin
+work: {days: Mon-Fri, hours: "09:30-18:00", note: "flexible"}
+blocks:
+  - {name: school pickup, days: Mon Wed, away: "15:30-16:15"}
+  - {name: climbing, days: Thu, away: "18:30-20:30"}
+  - {name: swim, days: Sat, when: morning}
+  - {name: gym, days: Tue Fri, when: unset}
+vacations:
+  - {from: 2027-08-02, to: 2027-08-15}
