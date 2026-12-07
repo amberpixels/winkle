@@ -1,8 +1,9 @@
 // Command winkle tells Claude what changed since the last turn.
 //
-//	winkle news [session]    print the Update, if anything changed since the last Look
-//	winkle reset [session]   forget what this session was shown, and prune sessions idle for a week
-//	winkle version           print the version
+//	winkle news [session]        print the Update, if anything changed since the last Look
+//	winkle reset [session]       forget what this session was shown, and prune sessions idle for a week
+//	winkle config [key [value]]  read the Config, or write one value
+//	winkle version               print the version
 //
 // hooks/hooks.json runs news on every prompt and reset when a session starts, resumes, clears or
 // compacts. Claude Code passes the session id and cwd as JSON on stdin. Run by hand, the optional
@@ -18,6 +19,7 @@ import (
 	"time"
 
 	"github.com/amberpixels/winkle/internal/app"
+	"github.com/amberpixels/winkle/internal/config"
 	"github.com/amberpixels/winkle/internal/hookio"
 )
 
@@ -48,6 +50,8 @@ func run(args []string) int {
 	case "version", "--version":
 		fmt.Println(version)
 		return 0
+	case "config":
+		return configCmd(args[1:])
 	case "news", "prompt":
 	case "reset", "start", "session-start":
 		reset = true
@@ -115,6 +119,65 @@ func now() time.Time {
 	return time.Now()
 }
 
+// configCmd reads or writes the Config. Only a person runs it, never a hook, so bad input exits 1.
+//
+//	winkle config                  every key, its value, and whether the file or the default set it
+//	winkle config <key>            one value
+//	winkle config <key> <value>    write one value (true or false)
+func configCmd(args []string) int {
+	home, err := os.UserHomeDir()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "winkle config: %v\n", err)
+		return 1
+	}
+	dir := app.DefaultEnv(home, os.Getenv("XDG_CONFIG_HOME"), time.Now(), os.Stderr).ConfigDir
+
+	switch len(args) {
+	case 0:
+		cfg, path, set, err := config.LoadWithSources(dir)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "winkle config: %v\n", err)
+			return 1
+		}
+		fmt.Printf("config: %s\n", path)
+		width := 0
+		for _, k := range config.Keys() {
+			width = max(width, len(k))
+		}
+		for _, k := range config.Keys() {
+			v, _ := cfg.Get(k)
+			source := "default"
+			if set[k] {
+				source = "file"
+			}
+			fmt.Printf("%-*s  %-5t  (%s)\n", width, k, v, source)
+		}
+		return 0
+	case 1:
+		cfg, _, _, err := config.LoadWithSources(dir)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "winkle config: %v\n", err)
+			return 1
+		}
+		v, err := cfg.Get(args[0])
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "winkle config: %v\n", err)
+			return 1
+		}
+		fmt.Println(v)
+		return 0
+	case 2:
+		if err := config.SetValue(dir, args[0], args[1]); err != nil {
+			fmt.Fprintf(os.Stderr, "winkle config: %v\n", err)
+			return 1
+		}
+		fmt.Printf("%s = %s\n", args[0], args[1])
+		return 0
+	}
+	fmt.Fprintln(os.Stderr, "usage: winkle config [key [true|false]]")
+	return 1
+}
+
 func usage() {
-	fmt.Fprintln(os.Stderr, "usage: winkle news [session] | reset [session] | version")
+	fmt.Fprintln(os.Stderr, "usage: winkle news [session] | reset [session] | config [key [true|false]] | version")
 }

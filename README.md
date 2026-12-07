@@ -32,7 +32,7 @@ Code, comments, commits and tasks use these Terms as written, capitalized in pro
 | Repo key | A repo's top-level directory, found by walking up to `.git`. |
 | Ours / Other | The mark on a commit line (`[ours ]`, `[other]`): whether the author matches the repo's git identity. |
 | Time part | The Update's one `Time:` line. Built by `internal/timeline`. |
-| Config | `~/.config/winkle/config.yaml`: which parts are on. By default the Git part and the plain Time part (date, time, zone, Gaps) are on, and the Schedule is off. |
+| Config | `~/.config/winkle/config.yaml`: which parts are on. By default the Git part and the plain Time part (date, time, zone, Gaps) are on, and the Schedule is off. `winkle config` reads and writes it. |
 | Trigger | A reason the Time part prints: the first Look, a Period change, a Gap, or a Departure. |
 | Period | The usual-week label for a moment: early, work hours, evening, late night, weekend, day off, weekday, vacation, `usual <Block>`, or `weekend, usual <Block>`. |
 | Day tag | `<name> day`, from a Block whose Time of day is `unset`. It prints only on a Time part that carries the date. |
@@ -64,10 +64,21 @@ schedule: false  # read schedule.yaml: Periods, Day tags, Departures, spanned Bl
 
 A key left out keeps its default. An unknown key logs to stderr and falls back to the defaults, so a typo never turns a part on. See [`config.example.yaml`](config.example.yaml).
 
+Read and change it from the terminal:
+
+```sh
+winkle config                  # every key, its value, and whether the file or the default set it
+winkle config schedule         # one value: true or false
+winkle config schedule true    # write one value, creating the file if needed
+```
+
+A write changes only that key's value and keeps the file's comments. An unknown key or a value other than `true` or `false` exits 1.
+
 ## Commands
 
 - `winkle news [session]` runs a Look: it prints the Update, or nothing. The plugin runs it on every prompt (`UserPromptSubmit`).
 - `winkle reset [session]` runs a Reset, so the Session's next Look prints a Full update, and a Prune. The plugin runs it when a session starts, resumes, clears or compacts (`SessionStart`), because the earlier prints may have been summarized away.
+- `winkle config [key [true|false]]` reads the Config, or writes one value (see [Config](#config)).
 - `winkle version` prints the version.
 
 ## Schedule

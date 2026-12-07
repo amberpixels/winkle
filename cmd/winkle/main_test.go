@@ -118,3 +118,32 @@ func TestSmoke(t *testing.T) {
 		}
 	})
 }
+
+func TestConfigVerb(t *testing.T) {
+	home := t.TempDir()
+	dir := t.TempDir()
+
+	list := exe(t, home, dir, "", "config")
+	if list.code != 0 ||
+		!strings.Contains(list.stdout, "config: "+filepath.Join(home, ".config", "winkle", "config.yaml")) ||
+		!strings.Contains(list.stdout, "schedule  false  (default)") {
+		t.Fatalf("list: %+v", list)
+	}
+	if get := exe(t, home, dir, "", "config", "schedule"); get.stdout != "false\n" {
+		t.Fatalf("get: %+v", get)
+	}
+	if set := exe(t, home, dir, "", "config", "schedule", "true"); set.code != 0 || set.stdout != "schedule = true\n" {
+		t.Fatalf("set: %+v", set)
+	}
+	if get := exe(t, home, dir, "", "config", "schedule"); get.stdout != "true\n" {
+		t.Fatalf("get after set: %+v", get)
+	}
+	if list := exe(t, home, dir, "", "config"); !strings.Contains(list.stdout, "schedule  true   (file)") {
+		t.Fatalf("list after set: %q", list.stdout)
+	}
+	for _, args := range [][]string{{"config", "shedule"}, {"config", "git", "maybe"}, {"config", "a", "b", "c"}} {
+		if r := exe(t, home, dir, `{}`, args...); r.code != 1 || r.stderr == "" {
+			t.Errorf("%v: want exit 1 with a message, got %+v", args, r)
+		}
+	}
+}
