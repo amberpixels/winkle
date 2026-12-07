@@ -2,8 +2,9 @@
   "$schema": "https://www.schemastore.org/claude-code-plugin-manifest.json",
   "name": "winkle",
   "version": "0.2.0",
-  "description": "Tells Claude what changed between turns: git deltas, the time of day and its usual-week period, long gaps and upcoming usual departures. Prints only on change.",
+  "description": "Tells Claude what changed between turns: new commits, branch switches, the working tree, the time, and how long you were away. Prints only on change.",
   "author": {
     "name": "Eugene M"
-  }
+  },
+  "license": "Apache-2.0"
 }

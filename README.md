@@ -117,3 +117,7 @@ winkle reset t1        # Reset t1, so its next Look prints a Full update
 
 `just test`, `just lint` (standardgo), and `just bench [repo]` (needs `hyperfine`).
 Session files live in `~/.claude/winkle/state/<session id>.json`.
+
+## License
+
+[Apache License 2.0](LICENSE).
